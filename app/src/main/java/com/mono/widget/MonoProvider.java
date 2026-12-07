@@ -12,6 +12,9 @@ public class MonoProvider extends AppWidgetProvider {
  RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);String f=Store.folder(c,w);Store.Item item=Store.find(c,f);
  v.setTextViewText(R.id.title,item==null?"Mono":item.label);
  for(int id:new int[]{R.id.title,R.id.empty,R.id.search})v.setTextColor(id,Store.color(c));
+ v.setTextViewTextSize(R.id.title,android.util.TypedValue.COMPLEX_UNIT_SP,Store.titleSize(c));
+ v.setTextViewTextSize(R.id.search,android.util.TypedValue.COMPLEX_UNIT_SP,Store.searchSize(c));
+ v.setTextViewTextSize(R.id.empty,android.util.TypedValue.COMPLEX_UNIT_SP,Store.listSize(c));
  v.setImageViewBitmap(R.id.back,MonoIcons.draw(c,"back",30));
  v.setImageViewBitmap(R.id.settings,MonoIcons.draw(c,"settings",24));
  v.setViewVisibility(R.id.back,item==null?android.view.View.GONE:android.view.View.VISIBLE);
