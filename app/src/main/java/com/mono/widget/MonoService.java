@@ -1,0 +1,20 @@
+package com.mono.widget;
+import android.content.*;
+import android.widget.*;
+import java.util.*;
+public class MonoService extends RemoteViewsService {
+ @Override public RemoteViewsFactory onGetViewFactory(Intent intent){return new Factory(this,intent.getIntExtra("widget",-1));}
+ static class Factory implements RemoteViewsFactory {
+ Context c;int w;ArrayList<Store.Item> a=new ArrayList<>();
+ Factory(Context c,int w){this.c=c;this.w=w;}
+ public void onCreate(){}
+ public void onDataSetChanged(){a=Store.children(c,Store.folder(c,w));}
+ public void onDestroy(){a.clear();}
+ public int getCount(){return a.size();}
+ public RemoteViews getViewAt(int p){if(p<0||p>=a.size())return null;Store.Item i=a.get(p);RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget_row);v.setTextViewText(R.id.symbol,Store.symbol(i));v.setTextViewText(R.id.label,i.label);v.setTextColor(R.id.symbol,Store.color(c));v.setTextColor(R.id.label,Store.color(c));v.setOnClickFillInIntent(R.id.row,new Intent().putExtra("item",i.id));return v;}
+ public RemoteViews getLoadingView(){return null;}
+ public int getViewTypeCount(){return 1;}
+ public long getItemId(int p){return p;}
+ public boolean hasStableIds(){return false;}
+ }
+}
