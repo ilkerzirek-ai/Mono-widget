@@ -11,7 +11,9 @@ public class MonoProvider extends AppWidgetProvider {
  static void render(Context c,AppWidgetManager m,int w){
  RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);String f=Store.folder(c,w);Store.Item item=Store.find(c,f);
  v.setTextViewText(R.id.title,item==null?"Mono":item.label);
- for(int id:new int[]{R.id.title,R.id.back,R.id.settings,R.id.empty})v.setTextColor(id,Store.color(c));
+ for(int id:new int[]{R.id.title,R.id.empty})v.setTextColor(id,Store.color(c));
+ v.setImageViewBitmap(R.id.back,MonoIcons.draw(c,"back",18));
+ v.setImageViewBitmap(R.id.settings,MonoIcons.draw(c,"settings",18));
  v.setViewVisibility(R.id.back,item==null?android.view.View.GONE:android.view.View.VISIBLE);
  Intent adapter=new Intent(c,MonoService.class).putExtra("widget",w).setData(Uri.parse("mono://list/"+w));
  v.setRemoteAdapter(R.id.items,adapter);v.setEmptyView(R.id.items,R.id.empty);
@@ -22,6 +24,7 @@ public class MonoProvider extends AppWidgetProvider {
  m.updateAppWidget(w,v);m.notifyAppWidgetViewDataChanged(w,R.id.items);
  }
  @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){for(int w:ids)render(c,m,w);}
+ @Override public void onAppWidgetOptionsChanged(Context c,AppWidgetManager m,int w,android.os.Bundle options){render(c,m,w);}
  @Override public void onDeleted(Context c,int[] ids){for(int w:ids)Store.prefs(c).edit().remove("folder"+w).apply();}
  @Override public void onReceive(Context c,Intent in){super.onReceive(c,in);int w=in.getIntExtra("widget",-1);if(w<0)return;String action=in.getAction();String f=Store.folder(c,w);Store.Item current=Store.find(c,f);
  if(BACK.equals(action)){Store.prefs(c).edit().putString("folder"+w,current==null?"":current.parent).apply();render(c,AppWidgetManager.getInstance(c),w);}

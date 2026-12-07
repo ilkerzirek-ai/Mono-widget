@@ -17,3 +17,6 @@ Debug APK test içindir; cihaz testleri yapılmadan üretim sürümü sayılmaz.
 ## Kurulum
 APK'yı Android cihazda açın; ana ekrana uzun basın > Widget'lar > Mono Widget.
 Widget ayar simgesiyle kısayol ekleyin. Ana ekran üzerinde widget'ı boyutlandırın.
+
+## v0.1.1
+15sp liste yazıları, 16sp başlık, çizgisel mono ikonlar, klasör okları, kompakt satırlar ve yeniden boyutlandırmada güncellenen tam yükseklikte liste alanı. Şeffaf arka plan korunur. Test APK imzası farklıysa Android eski sürümü kaldırmayı isteyebilir; kaldırma yerel kısayolları siler. Kalıcı imzalama anahtarı sonraki dağıtımlar için ayrıca kurulmalıdır.
