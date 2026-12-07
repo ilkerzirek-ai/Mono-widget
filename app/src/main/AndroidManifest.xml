@@ -2,6 +2,7 @@
  <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
  <application android:label="Mono Widget" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:icon="@drawable/mono_icon">
  <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+ <activity android:name=".SearchActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateAlwaysVisible"/>
  <receiver android:name=".MonoProvider" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/></receiver>
  <service android:name=".MonoService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
  </application>

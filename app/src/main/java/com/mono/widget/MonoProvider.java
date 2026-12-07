@@ -11,9 +11,9 @@ public class MonoProvider extends AppWidgetProvider {
  static void render(Context c,AppWidgetManager m,int w){
  RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);String f=Store.folder(c,w);Store.Item item=Store.find(c,f);
  v.setTextViewText(R.id.title,item==null?"Mono":item.label);
- for(int id:new int[]{R.id.title,R.id.empty})v.setTextColor(id,Store.color(c));
- v.setImageViewBitmap(R.id.back,MonoIcons.draw(c,"back",18));
- v.setImageViewBitmap(R.id.settings,MonoIcons.draw(c,"settings",18));
+ for(int id:new int[]{R.id.title,R.id.empty,R.id.search})v.setTextColor(id,Store.color(c));
+ v.setImageViewBitmap(R.id.back,MonoIcons.draw(c,"back",30));
+ v.setImageViewBitmap(R.id.settings,MonoIcons.draw(c,"settings",24));
  v.setViewVisibility(R.id.back,item==null?android.view.View.GONE:android.view.View.VISIBLE);
  Intent adapter=new Intent(c,MonoService.class).putExtra("widget",w).setData(Uri.parse("mono://list/"+w));
  v.setRemoteAdapter(R.id.items,adapter);v.setEmptyView(R.id.items,R.id.empty);
@@ -21,6 +21,8 @@ public class MonoProvider extends AppWidgetProvider {
  v.setOnClickPendingIntent(R.id.back,PendingIntent.getBroadcast(c,w,command(c,w,BACK),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
  Intent edit=new Intent(c,MainActivity.class).putExtra("widget",w).setData(Uri.parse("mono://edit/"+w));
  v.setOnClickPendingIntent(R.id.settings,PendingIntent.getActivity(c,w,edit,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
+ Intent search=new Intent(c,SearchActivity.class).setData(Uri.parse("mono://search/"+w)).putExtra("widget",w);
+ v.setOnClickPendingIntent(R.id.search,PendingIntent.getActivity(c,w,search,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
  m.updateAppWidget(w,v);m.notifyAppWidgetViewDataChanged(w,R.id.items);
  }
  @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){for(int w:ids)render(c,m,w);}
